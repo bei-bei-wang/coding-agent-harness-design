@@ -1,0 +1,153 @@
+[
+  {
+    "name": "check_character_state",
+    "description": "Return the current state of a character: HP, AC, conditions, spell slots, position, available actions.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "character_id": { "type": "string" }
+      },
+      "required": ["character_id"]
+    },
+    "returns": "Character"
+  },
+  {
+    "name": "cast_spell",
+    "description": "Cast a spell. Validates spell-slot availability, components, and range. Returns the resulting state diff or an error.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "caster_id": { "type": "string" },
+        "spell_name": { "type": "string" },
+        "target_ids": { "type": "array", "items": { "type": "string" } },
+        "slot_level": { "type": "integer" }
+      },
+      "required": ["caster_id", "spell_name"]
+    }
+  },
+  {
+    "name": "attack",
+    "description": "Make a weapon attack against one or more targets. Resolves attack roll, damage, and state diff.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "attacker_id": { "type": "string" },
+        "weapon": { "type": "string" },
+        "target_ids": { "type": "array", "items": { "type": "string" } },
+        "repeat": { "type": "integer", "default": 1 },
+        "extra_args": { "type": "object" }
+      },
+      "required": ["attacker_id", "weapon"]
+    }
+  },
+  {
+    "name": "initiative_action",
+    "description": "Execute an action during combat initiative. Resolves the action within the initiative order.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "actor_id": { "type": "string" },
+        "action_name": { "type": "string" },
+        "target_ids": { "type": "array", "items": { "type": "string" } },
+        "extra_args": { "type": "object" }
+      },
+      "required": ["actor_id", "action_name"]
+    }
+  },
+  {
+    "name": "roll_dice",
+    "description": "Roll dice using D&D notation (e.g. '2d6+3', '1d20'). Returns the roll breakdown and total.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "notation": { "type": "string" },
+        "advantage": { "type": "boolean", "default": false },
+        "disadvantage": { "type": "boolean", "default": false }
+      },
+      "required": ["notation"]
+    }
+  },
+  {
+    "name": "apply_damage",
+    "description": "Apply damage to a target. Handles resistance and vulnerability.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target_id": { "type": "string" },
+        "amount": { "type": "integer" },
+        "damage_type": { "type": "string" }
+      },
+      "required": ["target_id", "amount"]
+    }
+  },
+  {
+    "name": "apply_healing",
+    "description": "Apply healing to a target, capped at max_hp.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target_id": { "type": "string" },
+        "amount": { "type": "integer" }
+      },
+      "required": ["target_id", "amount"]
+    }
+  },
+  {
+    "name": "move_character",
+    "description": "Move a character to a new position. Validates movement budget.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "character_id": { "type": "string" },
+        "destination": { "type": "string" }
+      },
+      "required": ["character_id", "destination"]
+    }
+  },
+  {
+    "name": "lookup_spell",
+    "description": "Look up a spell's description, level, school, range, and components.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" }
+      },
+      "required": ["name"]
+    }
+  },
+  {
+    "name": "roll_check",
+    "description": "Make an ability check, saving throw, or skill check.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "character_id": { "type": "string" },
+        "check_type": { "type": "string" },
+        "dc": { "type": "integer" }
+      },
+      "required": ["character_id", "check_type"]
+    }
+  },
+  {
+    "name": "end_turn",
+    "description": "Signal the end of the current character's turn.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "character_id": { "type": "string" }
+      },
+      "required": ["character_id"]
+    }
+  },
+  {
+    "name": "abstain",
+    "description": "Decline to take an action this turn, with a reason.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "reason": { "type": "string" }
+      },
+      "required": ["reason"]
+    }
+  }
+]
